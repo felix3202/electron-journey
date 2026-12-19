@@ -2,6 +2,7 @@ import { BrowserWindow, shell } from 'electron'
 import { join } from 'node:path'
 import { is } from '@electron-toolkit/utils'
 import icon from '../../../resources/icon.png?asset'
+import { bindWindowStateEvents, getWebPreferences } from './common'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -16,17 +17,13 @@ export function createMainWindow(): BrowserWindow {
     minWidth: 800,
     minHeight: 560,
     show: false,
-    autoHideMenuBar: true,
+    autoHideMenuBar: false,
     ...(process.platform === 'linux' ? { icon } : {}),
-    webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-      sandbox: true
-    }
+    webPreferences: getWebPreferences()
   })
 
   mainWindow = win
+  bindWindowStateEvents(win)
 
   win.on('ready-to-show', () => {
     win.show()
@@ -54,4 +51,12 @@ export function createMainWindow(): BrowserWindow {
 
 export function getMainWindow(): BrowserWindow | null {
   return mainWindow && !mainWindow.isDestroyed() ? mainWindow : null
+}
+
+export function showMainWindow(): BrowserWindow {
+  const win = getMainWindow() ?? createMainWindow()
+  if (win.isMinimized()) win.restore()
+  if (!win.isVisible()) win.show()
+  win.focus()
+  return win
 }

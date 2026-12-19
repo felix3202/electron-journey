@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 
-export type AppRoute = 'home' | 'ipc'
+export type AppRoute = 'home' | 'ipc' | 'window' | 'settings'
 
 function readRoute(): AppRoute {
   const raw = window.location.hash.replace(/^#\/?/, '')
-  return raw === 'ipc' ? 'ipc' : 'home'
+  if (raw === 'ipc' || raw === 'window' || raw === 'settings') return raw
+  return 'home'
 }
 
 export function useHashRoute(): AppRoute {

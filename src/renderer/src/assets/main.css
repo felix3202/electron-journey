@@ -336,6 +336,111 @@ code {
   background-color: var(--ev-c-gray-2);
 }
 
+.page-header {
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ev-c-text-1);
+}
+
+.panel {
+  width: min(560px, calc(100vw - 48px));
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ev-c-gray-3);
+  background-color: var(--ev-c-black-soft);
+  user-select: text;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.state-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background-color: var(--ev-c-black-mute);
+}
+
+.state-item span {
+  font-size: 12px;
+  color: var(--ev-c-text-2);
+}
+
+.state-item code {
+  font-size: 13px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.button-row button,
+.settings-page button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-c-text-1);
+  background-color: var(--ev-c-gray-3);
+}
+
+.button-row button:hover,
+.settings-page button:hover {
+  background-color: var(--ev-c-gray-2);
+}
+
+.button-row button.danger {
+  background-color: #5c2b2b;
+}
+
+.button-row button.danger:hover {
+  background-color: #743636;
+}
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 28px;
+  background-color: var(--ev-c-black);
+}
+
+.settings-page h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ev-c-text-1);
+}
+
+.settings-page p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ev-c-text-2);
+}
+
+.settings-page .settings-hint {
+  color: var(--ev-c-text-3);
+}
+
 .versions {
   position: absolute;
   bottom: 30px;

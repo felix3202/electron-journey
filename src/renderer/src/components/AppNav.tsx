@@ -1,12 +1,15 @@
 import type { AppRoute } from '../hooks/useHashRoute'
 
+type NavRoute = Exclude<AppRoute, 'settings'>
+
 interface AppNavProps {
-  route: AppRoute
+  route: NavRoute
 }
 
-const NAV_ITEMS: Array<{ route: AppRoute; label: string; href: string }> = [
+const NAV_ITEMS: Array<{ route: NavRoute; label: string; href: string }> = [
   { route: 'home', label: 'Home', href: '#/home' },
-  { route: 'ipc', label: 'IPC', href: '#/ipc' }
+  { route: 'ipc', label: 'IPC', href: '#/ipc' },
+  { route: 'window', label: 'Window', href: '#/window' }
 ]
 
 function AppNav({ route }: AppNavProps): React.JSX.Element {
