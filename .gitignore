@@ -8,6 +8,9 @@ out
 # WorkBuddy local workspace data
 .workbuddy/
 
+# Local notes (not tracked)
+docs/
+
 # Local env files
 .env
 .env.*
