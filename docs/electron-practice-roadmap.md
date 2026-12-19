@@ -961,6 +961,6 @@ extraResources:
 3. **主进程是信任边界**：所有 IPC 参数在主进程校验；窗口控制类 IPC 使用 `BrowserWindow.fromWebContents(event.sender)`；文件访问限制在用户通过对话框选定的根目录内；外链只允许 `http/https`。
 4. **不要一次性把目录全建好**：每阶段只新增该阶段用到的 2–4 个文件，先跑通再重构。
 5. **`src/shared` 保持平台无关**：只放常量与 TypeScript 类型，不要引入 `electron`、`node:fs` 或 DOM API；新增后记得两个 tsconfig 的 `include` 都加上。
-6. **每阶段手动验证再提交**：推荐 commit 信息如 `feat(stage-1): extract main window module`、`feat(stage-3): add typed ipc task progress`，出错可直接回退。
+6. **每阶段手动验证再提交**：commit 使用 Conventional Commits，如 `refactor(main): extract main window module`、`feat(ipc): add typed task progress channel`；每阶段完成打语义化 tag，如 `stage-1-main-window`、`stage-2-preload-ipc`、`stage-3-ipc-task`，出错可直接回退。
 7. **先验证再引入依赖**：React 路由、UI 组件库、SQLite 都不是前期必需；`electron-updater`、`better-sqlite3` 等放到对应阶段再加，避免同时排查多个变量。
 8. **控制学习节奏**：阶段 0–8 预计 20–30 小时，按每天 1–2 小时约 2–4 周；阶段 9 按需延长。每个阶段完成后，用“新增一个功能要改哪几个文件”来检验自己是否真的掌握：`shared/ipc.ts` → 主进程 handler → preload 暴露 → 页面调用 → 验证。
