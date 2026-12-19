@@ -4,6 +4,7 @@ import { registerFilesIpc } from './files'
 import { registerHistoryIpc } from './history'
 import { registerSystemIpc } from './system'
 import { registerTaskIpc } from './task'
+import { registerUpdaterIpc } from './updater'
 import { registerWindowIpc } from './window'
 
 export function registerIpcHandlers(): void {
@@ -14,4 +15,5 @@ export function registerIpcHandlers(): void {
   registerFilesIpc()
   registerHistoryIpc()
   registerConfigIpc()
+  registerUpdaterIpc()
 }

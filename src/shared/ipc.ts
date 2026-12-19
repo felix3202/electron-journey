@@ -4,7 +4,8 @@ import type {
   FilePreview,
   FileSearchResult,
   SearchHistoryItem,
-  SelectRootResult
+  SelectRootResult,
+  UpdaterStatus
 } from './models'
 
 export const IPC = {
@@ -50,6 +51,11 @@ export const IPC = {
   config: {
     get: 'config:get',
     update: 'config:update'
+  },
+  updater: {
+    getStatus: 'updater:get-status',
+    check: 'updater:check',
+    statusChanged: 'updater:status-changed'
   }
 } as const
 
@@ -137,6 +143,12 @@ export interface ConfigApi {
   update: (patch: Partial<AppConfig>) => Promise<AppConfig>
 }
 
+export interface UpdaterApi {
+  getStatus: () => Promise<UpdaterStatus>
+  check: () => Promise<UpdaterStatus>
+  onStatusChange: (callback: (status: UpdaterStatus) => void) => () => void
+}
+
 export interface AppApi {
   getAppInfo: () => Promise<AppInfo>
   ping: (message: string) => Promise<string>
@@ -148,4 +160,5 @@ export interface AppApi {
   files: FilesApi
   history: HistoryApi
   config: ConfigApi
+  updater: UpdaterApi
 }

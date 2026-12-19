@@ -1,7 +1,8 @@
-appId: com.electron.app
+appId: com.felix.electronjourney
 productName: electron-journey
 directories:
   buildResources: build
+  output: dist
 files:
   - '!**/.vscode/*'
   - '!src/*'
@@ -13,11 +14,19 @@ asarUnpack:
   - resources/**
 win:
   executableName: electron-journey
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
@@ -33,13 +42,14 @@ linux:
     - AppImage
     - snap
     - deb
-  maintainer: electronjs.org
+  maintainer: Felix
   category: Utility
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
 publish:
   provider: generic
-  url: https://example.com/auto-updates
+  # 真实发布前替换为可访问的 HTTPS 更新源，并为安装包配置代码签名
+  url: https://updates.example.com/electron-journey
 electronDownload:
   mirror: https://npmmirror.com/mirrors/electron/

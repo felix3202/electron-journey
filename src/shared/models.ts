@@ -49,3 +49,14 @@ export interface SearchHistoryItem {
   root: string
   createdAt: string
 }
+
+export type UpdaterState =
+  'disabled' | 'idle' | 'checking' | 'available' | 'not-available' | 'error'
+
+export interface UpdaterStatus {
+  enabled: boolean
+  state: UpdaterState
+  message: string
+  version: string | null
+  checkedAt: string | null
+}

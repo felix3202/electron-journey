@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import type { AppConfig } from '../../../shared/models'
+import UpdaterPanel from '../components/UpdaterPanel'
 import { api } from '../lib/api'
 
 function SettingsPage(): React.JSX.Element {
@@ -106,6 +107,8 @@ function SettingsPage(): React.JSX.Element {
           </p>
         )}
       </form>
+
+      <UpdaterPanel />
     </main>
   )
 }

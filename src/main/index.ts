@@ -8,6 +8,7 @@ import { closeDatabase, initDatabase } from './services/db'
 import { initLogger, logger } from './services/logger'
 import { registerShortcuts, unregisterShortcuts } from './shortcuts'
 import { createTray, destroyTray } from './tray'
+import { initUpdater } from './updater'
 import { createMainWindow, showMainWindow } from './windows/mainWindow'
 
 const gotSingleInstanceLock = app.requestSingleInstanceLock()
@@ -25,7 +26,7 @@ if (!gotSingleInstanceLock) {
     .whenReady()
     .then(async () => {
       // Set app user model id for windows
-      electronApp.setAppUserModelId('com.electron')
+      electronApp.setAppUserModelId('com.felix.electronjourney')
 
       // Default open or close DevTools by F12 in development
       // and ignore CommandOrControl + R in production.
@@ -38,6 +39,7 @@ if (!gotSingleInstanceLock) {
       await initConfig()
       await initDatabase()
       await initFilesRoot()
+      initUpdater()
 
       logger.info(
         `App started: ${app.getName()} ${app.getVersion()} (Electron ${process.versions.electron})`

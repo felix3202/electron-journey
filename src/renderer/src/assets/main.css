@@ -588,6 +588,41 @@ code {
   color: #7ee787;
 }
 
+.updater-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ev-c-gray-3);
+}
+
+.updater-panel h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ev-c-text-2);
+}
+
+.updater-message {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ev-c-text-2);
+  word-break: break-word;
+}
+
+.updater-meta {
+  font-size: 11px;
+  color: var(--ev-c-text-3);
+}
+
+.updater-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .files-page {
   max-width: 900px;
 }

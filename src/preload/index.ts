@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { IPC, type AppApi, type TaskProgress, type WindowState } from '../shared/ipc'
+import type { UpdaterStatus } from '../shared/models'
 
 const api: AppApi = {
   getAppInfo: () => ipcRenderer.invoke(IPC.system.getAppInfo),
@@ -58,6 +59,20 @@ const api: AppApi = {
   config: {
     get: () => ipcRenderer.invoke(IPC.config.get),
     update: (patch) => ipcRenderer.invoke(IPC.config.update, patch)
+  },
+  updater: {
+    getStatus: () => ipcRenderer.invoke(IPC.updater.getStatus),
+    check: () => ipcRenderer.invoke(IPC.updater.check),
+    onStatusChange: (callback) => {
+      const listener = (_event: Electron.IpcRendererEvent, next: UpdaterStatus): void => {
+        callback(next)
+      }
+      ipcRenderer.on(IPC.updater.statusChanged, listener)
+
+      return () => {
+        ipcRenderer.removeListener(IPC.updater.statusChanged, listener)
+      }
+    }
   }
 }
 
