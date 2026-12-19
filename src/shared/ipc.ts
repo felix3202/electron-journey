@@ -1,3 +1,12 @@
+import type {
+  AppConfig,
+  FileListResult,
+  FilePreview,
+  FileSearchResult,
+  SearchHistoryItem,
+  SelectRootResult
+} from './models'
+
 export const IPC = {
   system: {
     getAppInfo: 'system:get-app-info',
@@ -26,6 +35,21 @@ export const IPC = {
     getDisplays: 'desktop:get-displays',
     showItemInFolder: 'desktop:show-item-in-folder',
     openExternal: 'desktop:open-external'
+  },
+  files: {
+    selectRoot: 'files:select-root',
+    getRoot: 'files:get-root',
+    list: 'files:list',
+    search: 'files:search',
+    readText: 'files:read-text'
+  },
+  history: {
+    list: 'history:list',
+    clear: 'history:clear'
+  },
+  config: {
+    get: 'config:get',
+    update: 'config:update'
   }
 } as const
 
@@ -95,6 +119,24 @@ export interface DesktopApi {
   openExternal: (url: string) => Promise<void>
 }
 
+export interface FilesApi {
+  selectRoot: () => Promise<SelectRootResult>
+  getRoot: () => Promise<string | null>
+  list: (relativePath: string) => Promise<FileListResult>
+  search: (query: string) => Promise<FileSearchResult>
+  readText: (relativePath: string) => Promise<FilePreview>
+}
+
+export interface HistoryApi {
+  list: () => Promise<SearchHistoryItem[]>
+  clear: () => Promise<void>
+}
+
+export interface ConfigApi {
+  get: () => Promise<AppConfig>
+  update: (patch: Partial<AppConfig>) => Promise<AppConfig>
+}
+
 export interface AppApi {
   getAppInfo: () => Promise<AppInfo>
   ping: (message: string) => Promise<string>
@@ -103,4 +145,7 @@ export interface AppApi {
   onTaskProgress: (callback: (progress: TaskProgress) => void) => () => void
   window: WindowApi
   desktop: DesktopApi
+  files: FilesApi
+  history: HistoryApi
+  config: ConfigApi
 }

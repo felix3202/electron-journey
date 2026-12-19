@@ -43,6 +43,21 @@ const api: AppApi = {
     getDisplays: () => ipcRenderer.invoke(IPC.desktop.getDisplays),
     showItemInFolder: (filePath) => ipcRenderer.invoke(IPC.desktop.showItemInFolder, filePath),
     openExternal: (url) => ipcRenderer.invoke(IPC.desktop.openExternal, url)
+  },
+  files: {
+    selectRoot: () => ipcRenderer.invoke(IPC.files.selectRoot),
+    getRoot: () => ipcRenderer.invoke(IPC.files.getRoot),
+    list: (relativePath) => ipcRenderer.invoke(IPC.files.list, relativePath),
+    search: (query) => ipcRenderer.invoke(IPC.files.search, query),
+    readText: (relativePath) => ipcRenderer.invoke(IPC.files.readText, relativePath)
+  },
+  history: {
+    list: () => ipcRenderer.invoke(IPC.history.list),
+    clear: () => ipcRenderer.invoke(IPC.history.clear)
+  },
+  config: {
+    get: () => ipcRenderer.invoke(IPC.config.get),
+    update: (patch) => ipcRenderer.invoke(IPC.config.update, patch)
   }
 }
 
