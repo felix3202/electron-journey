@@ -1,4 +1,4 @@
-provider: generic
-# 与 electron-builder.yml 的 publish.url 保持一致；仅打包版本的 app-update.yml 会被 updater 读取
-url: https://updates.example.com/electron-journey
+provider: github
+owner: felix3202
+repo: electron-journey
 updaterCacheDirName: electron-journey-updater

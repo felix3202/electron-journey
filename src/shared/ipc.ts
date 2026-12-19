@@ -55,6 +55,8 @@ export const IPC = {
   updater: {
     getStatus: 'updater:get-status',
     check: 'updater:check',
+    download: 'updater:download',
+    install: 'updater:install',
     statusChanged: 'updater:status-changed'
   }
 } as const
@@ -146,6 +148,8 @@ export interface ConfigApi {
 export interface UpdaterApi {
   getStatus: () => Promise<UpdaterStatus>
   check: () => Promise<UpdaterStatus>
+  download: () => Promise<UpdaterStatus>
+  install: () => void
   onStatusChange: (callback: (status: UpdaterStatus) => void) => () => void
 }
 

@@ -48,8 +48,10 @@ appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  # 真实发布前替换为可访问的 HTTPS 更新源，并为安装包配置代码签名
-  url: https://updates.example.com/electron-journey
+  provider: github
+  owner: felix3202
+  repo: electron-journey
+  # 默认发布为正式 Release，updater 才能看到；需要人工审核时可改为 draft
+  releaseType: release
 electronDownload:
   mirror: https://npmmirror.com/mirrors/electron/

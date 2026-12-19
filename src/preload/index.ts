@@ -63,6 +63,8 @@ const api: AppApi = {
   updater: {
     getStatus: () => ipcRenderer.invoke(IPC.updater.getStatus),
     check: () => ipcRenderer.invoke(IPC.updater.check),
+    download: () => ipcRenderer.invoke(IPC.updater.download),
+    install: () => ipcRenderer.send(IPC.updater.install),
     onStatusChange: (callback) => {
       const listener = (_event: Electron.IpcRendererEvent, next: UpdaterStatus): void => {
         callback(next)

@@ -51,7 +51,14 @@ export interface SearchHistoryItem {
 }
 
 export type UpdaterState =
-  'disabled' | 'idle' | 'checking' | 'available' | 'not-available' | 'error'
+  | 'disabled'
+  | 'idle'
+  | 'checking'
+  | 'available'
+  | 'not-available'
+  | 'downloading'
+  | 'downloaded'
+  | 'error'
 
 export interface UpdaterStatus {
   enabled: boolean
@@ -59,4 +66,5 @@ export interface UpdaterStatus {
   message: string
   version: string | null
   checkedAt: string | null
+  progress: number | null
 }

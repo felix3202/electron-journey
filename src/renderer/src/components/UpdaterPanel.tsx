@@ -7,7 +7,8 @@ const INITIAL_STATUS: UpdaterStatus = {
   state: 'disabled',
   message: '正在读取更新状态...',
   version: null,
-  checkedAt: null
+  checkedAt: null,
+  progress: null
 }
 
 function UpdaterPanel(): React.JSX.Element {
@@ -45,7 +46,20 @@ function UpdaterPanel(): React.JSX.Element {
     }
   }
 
+  const handleDownload = async (): Promise<void> => {
+    setError('')
+    try {
+      setStatus(await api.updater.download())
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
   const checking = status.state === 'checking'
+  const available = status.state === 'available'
+  const downloading = status.state === 'downloading'
+  const downloaded = status.state === 'downloaded'
+  const busy = checking || downloading || downloaded
 
   return (
     <section className="updater-panel">
@@ -53,6 +67,11 @@ function UpdaterPanel(): React.JSX.Element {
       <p className="updater-message" role="status">
         {status.message}
       </p>
+      {(downloading || downloaded) && (
+        <div className="updater-progress" aria-hidden="true">
+          <div className="updater-progress-fill" style={{ width: `${status.progress ?? 0}%` }} />
+        </div>
+      )}
       {status.version && (
         <p className="updater-meta">
           版本：{status.version}
@@ -60,11 +79,17 @@ function UpdaterPanel(): React.JSX.Element {
         </p>
       )}
       <div className="updater-actions">
-        <button
-          type="button"
-          disabled={!status.enabled || checking}
-          onClick={() => void handleCheck()}
-        >
+        {available && (
+          <button type="button" onClick={() => void handleDownload()}>
+            下载更新
+          </button>
+        )}
+        {downloaded && (
+          <button type="button" onClick={() => api.updater.install()}>
+            安装并重启
+          </button>
+        )}
+        <button type="button" disabled={!status.enabled || busy} onClick={() => void handleCheck()}>
           {checking ? '检查中...' : '检查更新'}
         </button>
       </div>
