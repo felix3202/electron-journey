@@ -20,4 +20,15 @@ export function registerSystemIpc(): void {
 
     return `pong: ${message}`
   })
+
+  ipcMain.handle(IPC.system.echo, (_event, text: unknown): string => {
+    if (typeof text !== 'string') {
+      throw new Error('text must be a string')
+    }
+    if (text.length > 200) {
+      throw new Error('text must be at most 200 characters')
+    }
+
+    return `echo: ${text}`
+  })
 }
