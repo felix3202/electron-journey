@@ -1,5 +1,6 @@
 import AppNav from './components/AppNav'
 import { useHashRoute, type AppRoute } from './hooks/useHashRoute'
+import DesktopPage from './pages/DesktopPage'
 import HomePage from './pages/HomePage'
 import IpcPage from './pages/IpcPage'
 import SettingsPage from './pages/SettingsPage'
@@ -11,6 +12,8 @@ function renderPage(route: Exclude<AppRoute, 'settings'>): React.JSX.Element {
       return <IpcPage />
     case 'window':
       return <WindowPage />
+    case 'desktop':
+      return <DesktopPage />
     default:
       return <HomePage />
   }

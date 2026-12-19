@@ -9,7 +9,8 @@ interface AppNavProps {
 const NAV_ITEMS: Array<{ route: NavRoute; label: string; href: string }> = [
   { route: 'home', label: 'Home', href: '#/home' },
   { route: 'ipc', label: 'IPC', href: '#/ipc' },
-  { route: 'window', label: 'Window', href: '#/window' }
+  { route: 'window', label: 'Window', href: '#/window' },
+  { route: 'desktop', label: 'Desktop', href: '#/desktop' }
 ]
 
 function AppNav({ route }: AppNavProps): React.JSX.Element {

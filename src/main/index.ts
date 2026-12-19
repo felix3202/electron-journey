@@ -2,6 +2,8 @@ import { app, BrowserWindow } from 'electron'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { registerIpcHandlers } from './ipc'
 import { setupApplicationMenu } from './menu'
+import { registerShortcuts, unregisterShortcuts } from './shortcuts'
+import { createTray, destroyTray } from './tray'
 import { createMainWindow, showMainWindow } from './windows/mainWindow'
 
 const gotSingleInstanceLock = app.requestSingleInstanceLock()
@@ -28,6 +30,8 @@ if (!gotSingleInstanceLock) {
 
     registerIpcHandlers()
     setupApplicationMenu()
+    registerShortcuts()
+    createTray()
     createMainWindow()
 
     app.on('activate', function () {
@@ -35,6 +39,11 @@ if (!gotSingleInstanceLock) {
       // dock icon is clicked and there are no other windows open.
       if (BrowserWindow.getAllWindows().length === 0) createMainWindow()
     })
+  })
+
+  app.on('will-quit', () => {
+    unregisterShortcuts()
+    destroyTray()
   })
 
   // Quit when all windows are closed, except on macOS. There, it's common

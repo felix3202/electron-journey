@@ -32,6 +32,17 @@ const api: AppApi = {
         ipcRenderer.removeListener(IPC.window.stateChanged, listener)
       }
     }
+  },
+  desktop: {
+    selectFile: () => ipcRenderer.invoke(IPC.desktop.selectFile),
+    selectDirectory: () => ipcRenderer.invoke(IPC.desktop.selectDirectory),
+    saveFile: () => ipcRenderer.invoke(IPC.desktop.saveFile),
+    readClipboard: () => ipcRenderer.invoke(IPC.desktop.readClipboard),
+    writeClipboard: (text) => ipcRenderer.invoke(IPC.desktop.writeClipboard, text),
+    showNotification: (payload) => ipcRenderer.invoke(IPC.desktop.showNotification, payload),
+    getDisplays: () => ipcRenderer.invoke(IPC.desktop.getDisplays),
+    showItemInFolder: (filePath) => ipcRenderer.invoke(IPC.desktop.showItemInFolder, filePath),
+    openExternal: (url) => ipcRenderer.invoke(IPC.desktop.openExternal, url)
   }
 }
 
