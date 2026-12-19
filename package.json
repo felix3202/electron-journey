@@ -1,6 +1,6 @@
 {
   "name": "electron-journey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Electron learning journey desktop app with React and TypeScript",
   "main": "./out/main/index.js",
   "author": "Felix",
