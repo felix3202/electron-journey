@@ -1,5 +1,6 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow } from 'electron'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
+import { registerIpcHandlers } from './ipc'
 import { createMainWindow } from './windows/mainWindow'
 
 // This method will be called when Electron has finished
@@ -16,8 +17,7 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test (will be replaced by typed IPC handlers in stage 2)
-  ipcMain.on('ping', () => console.log('pong'))
+  registerIpcHandlers()
 
   createMainWindow()
 

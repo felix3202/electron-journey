@@ -101,13 +101,15 @@ code {
   padding: 6px;
 }
 
-.action a {
+.action a,
+.action button {
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
   border: 1px solid transparent;
   text-align: center;
   font-weight: 600;
+  font-family: inherit;
   white-space: nowrap;
   border-radius: 20px;
   padding: 0 20px;
@@ -118,10 +120,18 @@ code {
   background-color: var(--ev-button-alt-bg);
 }
 
-.action a:hover {
+.action a:hover,
+.action button:hover {
   border-color: var(--ev-button-alt-hover-border);
   color: var(--ev-button-alt-hover-text);
   background-color: var(--ev-button-alt-hover-bg);
+}
+
+.ipc-result {
+  min-height: 20px;
+  padding-top: 14px;
+  font-size: 14px;
+  color: var(--ev-c-text-2);
 }
 
 .versions {

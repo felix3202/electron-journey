@@ -1,8 +1,41 @@
+import { useEffect, useState } from 'react'
+import type { AppInfo } from '../../shared/ipc'
 import Versions from './components/Versions'
 import electronLogo from './assets/electron.svg'
 
 function App(): React.JSX.Element {
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  const [appInfo, setAppInfo] = useState<AppInfo | null>(null)
+  const [pingReply, setPingReply] = useState('')
+  const [pingError, setPingError] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    window.api
+      .getAppInfo()
+      .then((info) => {
+        if (active) setAppInfo(info)
+      })
+      .catch((error: unknown) => {
+        if (active) setPingError(error instanceof Error ? error.message : String(error))
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handlePing = async (): Promise<void> => {
+    setPingError('')
+    setPingReply('')
+
+    try {
+      const reply = await window.api.ping('hello')
+      setPingReply(reply)
+    } catch (error) {
+      setPingError(error instanceof Error ? error.message : String(error))
+    }
+  }
 
   return (
     <>
@@ -22,12 +55,15 @@ function App(): React.JSX.Element {
           </a>
         </div>
         <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
+          <button type="button" onClick={() => void handlePing()}>
             Send IPC
-          </a>
+          </button>
         </div>
       </div>
-      <Versions></Versions>
+      <div className="ipc-result" role="status">
+        {pingError ? `错误：${pingError}` : pingReply}
+      </div>
+      <Versions info={appInfo} />
     </>
   )
 }
