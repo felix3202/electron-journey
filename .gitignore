@@ -1,0 +1,23 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+
+# WorkBuddy local workspace data
+.workbuddy/
+
+# Local env files
+.env
+.env.*
+*.local
+
+# Editor / OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+Thumbs.db
+*.tsbuildinfo
