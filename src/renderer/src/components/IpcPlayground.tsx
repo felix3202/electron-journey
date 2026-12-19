@@ -16,7 +16,8 @@ function IpcPlayground(): React.JSX.Element {
   useEffect(() => {
     return window.api.onTaskProgress((payload) => {
       const current = activeTaskId.current
-      if (current && current !== 'pending' && payload.taskId !== current) return
+      if (current === null) return
+      if (current !== 'pending' && payload.taskId !== current) return
 
       setProgress(payload)
       if (payload.percent >= 100) {

@@ -1,9 +1,6 @@
 @import './base.css';
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   background-image: url('./wavy-lines.svg');
   background-size: cover;
@@ -27,11 +24,89 @@ code {
 }
 
 #root {
+  height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--ev-c-gray-3);
+  background-color: rgba(27, 27, 31, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.app-brand {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ev-c-text-1);
+}
+
+.app-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.app-nav a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-c-text-2);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.app-nav a:hover {
+  color: var(--ev-c-text-1);
+  background-color: var(--ev-c-gray-3);
+}
+
+.app-nav a.active {
+  color: var(--ev-c-text-1);
+  background-color: var(--ev-c-gray-2);
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: auto;
+  padding: 24px;
+}
+
+.home-page {
+  display: flex;
   flex-direction: column;
-  margin-bottom: 80px;
+  align-items: center;
+  text-align: center;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+}
+
+.page-lead {
+  font-size: 13px;
+  color: var(--ev-c-text-2);
+  text-align: center;
 }
 
 .logo {
@@ -220,6 +295,45 @@ code {
   margin-top: 8px;
   font-size: 12px;
   color: #ff7b72;
+}
+
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.error-boundary h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.error-boundary p {
+  max-width: 640px;
+  font-size: 14px;
+  color: #ff7b72;
+  word-break: break-word;
+}
+
+.error-boundary button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-c-text-1);
+  background-color: var(--ev-c-gray-3);
+}
+
+.error-boundary button:hover {
+  background-color: var(--ev-c-gray-2);
 }
 
 .versions {
